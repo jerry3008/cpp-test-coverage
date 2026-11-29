@@ -1,0 +1,29 @@
+#ifndef MAIN_HPP
+#define MAIN_HPP
+
+#include <string>
+
+struct WeatherData
+{
+    int Temperature;
+    std::string Conditions;
+};
+
+class IWeatherService
+{
+public:
+    virtual ~IWeatherService() = default;
+    virtual WeatherData GetCurrentWeather(const std::string& location) = 0;
+};
+
+class WeatherAlertService
+{
+public:
+    WeatherAlertService(IWeatherService* weatherService);
+    std::string ShouldSendAlert(const std::string& location);
+
+private:
+    IWeatherService* _weatherService;
+};
+
+#endif  // MAIN_HPP
